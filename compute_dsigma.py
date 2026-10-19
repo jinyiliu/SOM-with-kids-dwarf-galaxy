@@ -2,7 +2,6 @@ import os
 import gc
 import numpy as np
 import pandas as pd
-from operator import itemgetter
 
 from dwarfsom.dsigma import DSigma, Lens, Source, Random
 

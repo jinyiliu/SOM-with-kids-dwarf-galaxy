@@ -72,19 +72,19 @@ M_star1 = 9.153
 M_star2 = 9.596
 
 # region Recache host terms in the model
-# _cache_host_terms = {}
-# for key in [
-#     (0.1, None, 1., 9.5),  # for testing
-#     (z_lens1, None, 1., M_star1),
-#     (z_lens2, None, 1., M_star2),
-# ]:
-#     _cache_host_terms[key] = precompute_host_dsigma_terms(*key)
-#
-# with open(
-#     os.path.join(
-#         _alblas, _GGL_data, "_cache_host_terms.pk"
-#     ), "wb") as f:
-#     pk.dump(_cache_host_terms, f)
+_cache_host_terms = {}
+for key in [
+    (0.1, None, 1., 9.5),  # for testing
+    (z_lens1, None, 1., M_star1),
+    (z_lens2, None, 1., M_star2),
+]:
+    _cache_host_terms[key] = precompute_host_dsigma_terms(*key)
+
+with open(
+    os.path.join(
+        _alblas, _GGL_data, "_cache_host_terms.pk"
+    ), "wb") as f:
+    pk.dump(_cache_host_terms, f)
 # endregion
 
 param_priors = {
