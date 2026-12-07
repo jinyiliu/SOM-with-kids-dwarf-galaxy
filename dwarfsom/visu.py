@@ -542,6 +542,7 @@ def add_shmr_constrains_from_samples(
         log10_Mstar_sigma: float=0.13,
         color: str=sns.dark_palette("鹤灰", n_colors=5)[-2],
         levels: tuple[float]=CONFIDENCE_LEVELS_2D,
+        bw_adjust: float=1.3,
 ):
     rng = np.random.default_rng()
 
@@ -560,7 +561,7 @@ def add_shmr_constrains_from_samples(
         ax=ax,
         levels=iso_levels,
         color=color,
-        bw_adjust=1.0,
+        bw_adjust=bw_adjust,
         gridsize=100,
         fill=True,
         colors=color,

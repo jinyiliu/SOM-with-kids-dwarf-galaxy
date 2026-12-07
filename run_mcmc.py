@@ -223,10 +223,10 @@ if __name__ == "__main__":
         ):
             print(
                 f"  {param_name}: \n"
-                f"      MAP = {map_val:.4f}, \n"
-                f"      mean = {mean:.4f}, \n"
-                f"      median = {qmid:.4f} "
-                f"+{qhigh - qmid:.4f} -{qmid - qlow:.4f}"
+                f"      MAP = {map_val:.3f}, \n"
+                f"      mean = {mean:.3f}, \n"
+                f"      median = {qmid:.3f} "
+                f"+{qhigh - qmid:.3f} -{qmid - qlow:.3f}"
             )
         chi2 = mcmc.chi2(MAPs)
         dof = len(mcmc.dv) - len(param_priors)
