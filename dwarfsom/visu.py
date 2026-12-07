@@ -535,3 +535,36 @@ def overlay_line(
     return lc
 
 
+def add_shmr_constrains_from_samples(
+        ax: plt.Axes,
+        log10_Mhalo_samples: np.ndarray,
+        log10_Mstar: float,
+        log10_Mstar_sigma: float=0.13,
+        color: str=sns.dark_palette("鹤灰", n_colors=5)[-2],
+        levels: tuple[float]=CONFIDENCE_LEVELS_2D,
+):
+    rng = np.random.default_rng()
+
+    x = log10_Mhalo_samples
+    y = log10_Mstar + rng.normal(
+            loc=0.0,
+            scale=log10_Mstar_sigma,
+            size=x.size,
+        ) - x
+
+    iso_levels = [1 - cfl for cfl in levels[::-1]]
+
+    sns.kdeplot(
+        x=x,
+        y=y,
+        ax=ax,
+        levels=iso_levels,
+        color=color,
+        bw_adjust=1.0,
+        gridsize=100,
+        fill=True,
+        colors=color,
+        alpha=[0.3, 1.],
+        extend="max",
+    )
+
