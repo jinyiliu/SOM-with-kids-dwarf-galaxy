@@ -179,6 +179,100 @@ if __name__ == "__main__":
     gc.collect()
     # endregion
 
+    # region Construct source with KiDS-1000 METACALIB WL catalogue w. ZBIN 6
+    # m_bias = {  # Mijin et al. (2025) Table 2 m_final
+    #     1: -0.0056,
+    #     2: -0.0169,
+    #     3: -0.0054,
+    #     4: -0.0069,
+    #     5: -0.0036,
+    #     6:  0.0000, # FIXME
+    # }
+    # response = {  # Mijin et al. (2025) Table 2 R
+    #     1: 0.21,
+    #     2: 0.19,
+    #     3: 0.20,
+    #     4: 0.19,
+    #     5: 0.20,
+    #     6: 0.17,
+    # }
+    #
+    # import pyarrow.feather as feather
+    #
+    # table = feather.read_table(
+    #     os.path.join(_KiDS_data, "KiDS_DR4.1_full_WL_cat.ftr"))
+    # metacal_WL = table.to_pandas()
+    #
+    # metacal_WL_Z_6 = pd.read_csv(
+    #     os.path.join(_KiDS_data, "Legacy_Zbin_6/KiDS_Legacy_new_cat_som_6Z_6.fits")
+    # )
+    #
+    # metacal_WL = pd.concat([metacal_WL, metacal_WL_Z_6], ignore_index=True)
+    #
+    #
+    # tomo_weights = np.ones(len(m_bias))
+    # metacal_WL["m"] = 0.
+    # metacal_WL["R"] = 1.
+    # for tomo in range(1, 7):
+    #     tomo_weights[tomo - 1] = float(
+    #         metacal_WL[metacal_WL["TOMO_BIN"] == tomo]["weight"].sum()
+    #     )
+    #     metacal_WL.loc[metacal_WL["TOMO_BIN"] == tomo, "m"] = m_bias[tomo]
+    #     metacal_WL.loc[metacal_WL["TOMO_BIN"] == tomo, "R"] = response[tomo]
+    #
+    # for tomo in range(1, 7):
+    #     if tomo == 6:
+    #         z, tomo_dndz = np.loadtxt(
+    #             os.path.join(_KiDS_data, "Legacy_Zbin_6/Legacy_TOMO6_Nz.asc"),
+    #             skiprows=1,
+    #             unpack=True,
+    #         )
+    #     else:
+    #         z, tomo_dndz = np.loadtxt(
+    #             os.path.join(
+    #                 "/disks/shear16/myoon/K1000_metacal_CS/CosmoWrapper_Outputs",
+    #                 f"K1000_NS_DIRcols_Fid_blindNONE_TOMO{tomo:d}_Nz.asc",
+    #             ),
+    #             skiprows=1,
+    #             unpack=True,
+    #         )
+    #     if "dndz" not in locals():
+    #         dndz = np.zeros((len(m_bias), len(z)))
+    #     dndz[tomo - 1] = tomo_dndz
+    #
+    # tomo_bins = [2, 3, 4, 5, 6]
+    # tomo_bins_indices = [tomo - 1 for tomo in tomo_bins]
+    #
+    # dndz = (
+    #     z,
+    #     np.average(
+    #         dndz[tomo_bins_indices],
+    #         weights=tomo_weights[tomo_bins_indices],
+    #         axis=0,
+    #     ),
+    # )
+    #
+    # mask = metacal_WL["TOMO_BIN"] > 0
+    #
+    # for tomo in range(1, 7):
+    #     if tomo not in tomo_bins:
+    #         mask *= metacal_WL["TOMO_BIN"] != tomo
+    #
+    # source = Source(
+    #     ra=metacal_WL[mask]["RAJ2000"],
+    #     dec=metacal_WL[mask]["DECJ2000"],
+    #     e1=metacal_WL[mask]["e1"] / (1 + metacal_WL[mask]["m"]) /
+    #        metacal_WL[mask]["R"],
+    #     e2=metacal_WL[mask]["e2"] / (1 + metacal_WL[mask]["m"]) /
+    #        metacal_WL[mask]["R"],
+    #     w=metacal_WL[mask]["weight"],
+    #     dndz=dndz,
+    # )
+    #
+    # del metacal_WL, metacal_WL_Z_6
+    # gc.collect()
+    # endregion
+
     # region Construct random catalogues
     randoms = []
     for random_path in os.listdir(os.path.join(_KiDS_data, "randoms")):
@@ -206,10 +300,10 @@ if __name__ == "__main__":
     fname = "dsigma_Lensbin{}_Sourcebin{}.csv"
 
     for i, (lens, min_rp, max_rp, nbins) in enumerate([
-        (lens1, 0.025, 15, 12),
-        (lens2, 0.040, 20, 14),
-        # (lens1, 0.0268, 16.07, 12), # METACALIB
-        # (lens2, 0.0373, 18.67, 14),
+        # (lens1, 0.025, 15, 12),  # LensFit
+        # (lens2, 0.040, 20, 14),
+        (lens1, 0.0268, 16.07, 12), # METACALIB
+        (lens2, 0.0373, 18.67, 14),
     ], start=1):
         dsigma = DSigma(
             lens=lens,
