@@ -35,7 +35,7 @@ if __name__ == "__main__":
     del dwarfs, dndz, dndlogmstar
     # endregion
 
-    # region Construct source with KiDS-1000 gold WL catalogue
+    # region Construct source with KiDS-1000 LensFit gold WL catalogue
     # m_bias = {  # Kannawadi et al. (2019)
     #     1: -0.013,
     #     2: -0.010,

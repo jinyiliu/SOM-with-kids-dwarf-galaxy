@@ -43,6 +43,7 @@ warnings.filterwarnings(
 _SOM_data = "data1/jliu/SOM-with-kids-dwarf-galaxy/data/SOM"
 _GGL_data = "data1/jliu/SOM-with-kids-dwarf-galaxy/data/GGL"
 fname = "dsigma_Lensbin{}_Sourcebin2345.csv"
+# fname = "dsigma_Lensbin{}_Sourcebin23456.csv"
 
 dndlogmstar = pd.read_csv(
     os.path.join(_alblas, _SOM_data, "dndlogmstar_by_mass_bins.csv"))
